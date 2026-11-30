@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rules, Roles, & YOU</title>
+  <style>
+    /*cssss*/
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #1b2a4a;
+      /*pokadotsssss*/
+      background-image: radial-gradient(#f4a7c3 15px, transparent 15px);
+      background-size: 30px 30px;
+      color: #1b2a4a;
+      padding: 40px 16px;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 12px;
+      padding: 30px;
+      border-top: 6px solid #f4a7c3;
+    }
+
+    h1 {
+      color: #1b2a4a;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    .progress {
+      color: #d6648f;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+      text-align: left;
+      background-color: #eef1f7;
+      color: #1b2a4a;
+      border: 2px solid #eef1f7;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: #f4a7c3;
+      background-color: #fdf0f5;
+    }
+
+    .main-btn {
+      text-align: center;
+      background-color: #1b2a4a;
+      color: white;
+      border-color: #1b2a4a;
+    }
+
+    .main-btn:hover {
+      background-color: #d6648f;
+      border-color: #d6648f;
+    }
+
+    #quiz, #result {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div id="start">
+      <p>Created by Reagan Francis</p>
+      <p class="progress">PSYCH 393 Creative Project: Personality Quiz</p>
+      <h1>Rules, Roles, & YOU!</h1>
+      <p>Please answer the following questions.</p>
+      <button class="main-btn" onclick="startQuiz()">Start Quiz!!!</button>
+      <p class="disclaimer">This quiz was made for the University of Michigan's
+        PSYCH 393 Creative Project. It is NOT a validated 
+        psychological test, so take your results for fun!</p>
+    </div>
+
+    <div id="quiz">
+      <p class="progress" id="progress"></p>
+      <h2 id="question"></h2>
+      <div id="answers"></div>
+    </div>
+
+    <div id="result">
+      <h1 id="resultTitle"></h1>
+      <p id="resultText"></p>
+      <button class="main-btn" onclick="location.reload()">Take it again</button>
+    </div>
+
+  </div>
+  
+  <script>
+    //jscript
+    //TODO
+    //juzst formatting for now
+    // part must be testing eexactly the 
+    // follwoing : "submission", "aggression", or "conventionalism"
+    // points = how much that answer adds (1 = least, 4 = most)
+    const questions = [
+      {
+        q: "Q1",
+        part: "submission",
+        a: [
+          { text: "opt a", points: 1 },
+          { text: "opt b", points: 2 },
+          { text: "opt c", points: 3 },
+          { text: "opt d", points: 4 }
+        ]
+      },
+      {
+        q: "Q2",
+        part: "aggression",
+        a: [
+          { text: "opt a", points: 1 },
+          { text: "opt b", points: 2 },
+          { text: "opt c", points: 3 },
+          { text: "opt d", points: 4 }
+        ]
+      },
+      {
+        q: "Q3",
+        part: "conventionalism",
+        a: [
+          { text: "opt a", points: 1 },
+          { text: "opt b", points: 2 },
+          { text: "opt c", points: 3 },
+          { text: "opt d", points: 4 }
+        ]
+      }
+    ];
+
+    //TODO come back later simple format
+    const results = {
+      submission:      { title: "Submissive",      text: " " },
+      aggression:      { title: "Aggressive",      text: " " },
+      conventionalism: { title: "Conventionalist", text: " " }
+    };
+
+    //quiz logic basiclly done
+    let current = 0;
+    const scores = { submission: 0, aggression: 0, conventionalism: 0 };
+    const counts = { submission: 0, aggression: 0, conventionalism: 0 };
+
+    // count how many questions each part has
+    questions.forEach(item => counts[item.part]++);
+
+    function startQuiz() {
+      document.getElementById("start").style.display = "none";
+      document.getElementById("quiz").style.display = "block";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const item = questions[current];
+      document.getElementById("progress").textContent =
+        "Question " + (current + 1) + " of " + questions.length;
+      document.getElementById("question").textContent = item.q;
+
+      const box = document.getElementById("answers");
+      box.innerHTML = "";
+      item.a.forEach(ans => {
+        const btn = document.createElement("button");
+        btn.textContent = ans.text;
+        btn.onclick = () => {
+          scores[item.part] += ans.points;
+          current++;
+          current < questions.length ? showQuestion() : showResult();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function showResult() {
+      // basiclaly just pick highest average - use avg to prevent
+      //categories that may have more questions from winning simply
+      //for that reason
+      const avg = {};
+      Object.keys(scores).forEach(part => {
+        avg[part] = counts[part] > 0 ? scores[part] / counts[part] : 0;
+      });
+
+      // pick the part with the highest average
+      const top = Object.keys(avg).reduce((a, b) => avg[a] >= avg[b] ? a : b);
+
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").style.display = "block";
+      document.getElementById("resultTitle").textContent = "You are " + results[top].title + "!";
+      document.getElementById("resultText").textContent = results[top].text;
+    }
+  </script>
+
+</body>
+</html>
