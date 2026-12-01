@@ -115,42 +115,122 @@
     // points = how much that answer adds (1 = least, 4 = most)
     const questions = [
       {
-        q: "Q1",
+        q: "Halfway through the semester, your professor announces a new late work policy that seems unfair to you. What will you do?",
         part: "submission",
         a: [
-          { text: "opt a", points: 1 },
-          { text: "opt b", points: 2 },
-          { text: "opt c", points: 3 },
-          { text: "opt d", points: 4 }
+          { text: "Band together with classmates to push back", points: 1 },
+          { text: "Email the professor to challenge the policy", points: 2 },
+          { text: "Complain, but ultimatley comply", points: 3 },
+          { text: "Follow it. They are the professor after all, so they likley have a good reason", points: 4 }
         ]
       },
       {
-        q: "Q2",
+        q: "Your manager at your job tells you to do a task in a way you believe to be inefficent. What do you do?",
+        part: "submission",
+        a: [
+          { text: "Do it your way! What matters is you complete the task.", points: 1 },
+          { text: "Argue to do it your way until they hear you out.", points: 2 },
+          { text: "Mention your idea once, then do it their way if they don't agree with your idea", points: 3 },
+          { text: "Do it their way without saying anyting! Its not a big deal afterall", points: 4 }
+        ]
+      },
+      {
+        q: "You live in a dorm. Your RA announces new quiet hours on the floor starting at 9pm on weekends. What is your reaction?",
+        part: "submission",
+        a: [
+          { text: "This is RIDICULOUS. You keep doing what you were doing before!", points: 1 },
+          { text: "You talk with the RA to reconsider the policy or compromise on a more forgiving rule.", points: 2 },
+          { text: "Annoying, but htey are in charge afterall.", points: 3 },
+          { text: "RA usually knows what's best for everyone, so whatever!", points: 4 }
+        ]
+      },
+      {
+        q: "You are babysitting a 9 year old who asks 'WHY?' when you say its bedtime. What do you do?",
+        part: "submission",
+        a: [
+          { text: "Explain your reasoning, but allow them to make a case!", points: 1 },
+          { text: "Explain why  bedtime is important for them.", points: 2 },
+          { text: "Give a quick reason, but insist.", points: 3 },
+          { text: "Simply say 'Because I said so'", points: 4 }
+        ]
+      },
+      {
+        q: "Uh oh. A group project member hasn't done their part. The deadline is tonight; its currently 4pm. What do you do?",
         part: "aggression",
         a: [
-          { text: "opt a", points: 1 },
-          { text: "opt b", points: 2 },
-          { text: "opt c", points: 3 },
-          { text: "opt d", points: 4 }
+          { text: "Check in with them to see if something's going on with them. Offer to pick up their slack if needed!", points: 1 },
+          { text: "Simply do their portion without saying anything about the situation to them.", points: 2 },
+          { text: "Send a firm text to them about the situation. You are upset about it!", points: 3 },
+          { text: "Immediatley tell the professor and ask that they recieve a lower grade. They didn't equally contribute!", points: 4 }
+        ]
+      }, 
+      {
+        q: "You are STARVINGGG. You finally get to the dining hall after a long day, just to see the line is long. Someone cuts you. What do you do?",
+        part: "aggresion",
+        a: [
+          { text: "Let it go. You never know what is going on in other's lives, maybe they are rushing!", points: 1 },
+          { text: "Give them a strange look, but don't say anything. Don't want to cause a scene afterall!", points: 2 },
+          { text: "Call them out! Its not only not fair to you, but also to everyone else in line!", points: 3 },
+          { text: "Go grab a staff member to send them to the back. Justice should be served!", points: 4 }
         ]
       },
       {
-        q: "Q3",
+        q: "Students in the Diag hold a protest, but they don't have a permit! Its blocking the whole main walkway. What should the school do?",
+        part: "aggression",
+        a: [
+          { text: "Let it continue! It's temporary, you can simply go around them - take the long way!", points: 1 },
+          { text: "Ask them if they can move to the side! That way they can still protest without disturbing students just trying to walk.", points: 2 },
+          { text: "Call DPSS to break it up! They shouldn't be there anyways and its impeding on students routes!", points: 3 },
+          { text: "Petition for the students to be suspended. No permit AND disruption??? Absolutley not!", points: 4 }
+        ]
+      },
+      {
+        q: "The 9 year old you're babysitting is being very mischevious and breaks a house rule on purpose. What do you do",
+        part: "aggression",
+        a: [
+          { text: "Talk to them about why the rule exists!", points: 1 },
+          { text: "Give them a warning - kids need consequences!", points: 2 },
+          { text: "Take away something they like for the remainder of the day - a warning is not enough!", points: 3 },
+          { text: "Call the parents and demand the child receives a strict punishment. They are PURPOSELY breaking the rules???? No way.", points: 4 }
+        ]
+      },
+      {
+        q: "Happy Thanksgiving! Your cousin shows up to the family dinner in PAJAMAS. They say 'comfort matters more'. What do you think?",
         part: "conventionalism",
         a: [
-          { text: "opt a", points: 1 },
-          { text: "opt b", points: 2 },
-          { text: "opt c", points: 3 },
-          { text: "opt d", points: 4 }
+          { text: "I am so jealous! I wish I thought of that!", points: 1 },
+          { text: "A strange choice, but who cares.", points: 2 },
+          { text: "Really? They should have dressed up at least a little.", points: 3 },
+          { text: "Honestly, super disrespectful. You're supposed to dress up for this!", points: 4 }
+        ]
+      },
+      {
+        q: "A friend is DONE with college. They decide to drop out and travel in a van across the U.S for a few years. What do you think?",
+        part: "conventionalism",
+        a: [
+          { text: "That is AWESOME!! Go for it!", points: 1 },
+          { text: "Risky, but who cares. It's their life anyways!", points: 2 },
+          { text: "They should at least finish their degree first.", points: 3 },
+          { text: "There is a reason people take the usual path.", points: 4 }
+        ]
+      }, 
+      {
+        q: "You now have a 13 year old child. They want to dye their hair bright green right before school picture day. What do you say?",
+        part: "conventionalism",
+        a: [
+          { text: "Go for it! It's your hair", points: 1 },
+          { text: "Sure, but maybe let's consider a less crazy color!", points: 2 },
+          { text: "Why don't we wait until AFTER picture day", points: 3 },
+          { text: "No. Picture day is for looking neat!", points: 4 }
         ]
       }
     ];
 
     //TODO come back later simple format
     const results = {
-      submission:      { title: "Submissive",      text: " " },
-      aggression:      { title: "Aggressive",      text: " " },
-      conventionalism: { title: "Conventionalist", text: " " }
+      submission:      { title: "Submissive",      text: "You exhibit the authoritarian trait of SUBMISIVENESS the MOST! This means of all the RWA traits, you most demonstrate the beleif/trait of submission to established authority...." },
+      aggression:      { title: "Aggressive",      text: "You exhibit the authoritarian trait of AGGRESSION the MOST! This means of all the RWA traits, you most demonstrate the beleif/trait of aggression toward targets in authority's name...." },
+      conventionalism: { title: "Conventionalist", text: "You exhibit the authoritarian trait of CONVENTIONALISM the MOST! This means of all the RWA traits, you most demonstrate the beleif/trait of following the norms set by the authority...." }
     };
 
     //quiz logic basiclly done
